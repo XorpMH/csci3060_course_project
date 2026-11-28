@@ -13,9 +13,9 @@ def testDeleteUser_NotLoggedIn():
     assert result is False
     assert findUser(users, "existinguser") is not None
 
-def testDeleteUser_AdminOrAccountManagerReq():
+def testDeleteUser_AdminOrAccountManager():
     """
-    Test that only AA and AM account types can create a user
+    Test that an AA and AM account types can create a user
     AA: Admin
     AM: Account Manager
     """
@@ -39,6 +39,10 @@ def testDeleteUser_AdminOrAccountManagerReq():
     assert result is True
     assert findUser(users, "existinguser") is None
 
+def testDeleteUser_NotAdminOrAccountManager():
+    """
+    Tests that all types of non-admin non-account managers cannot delete users
+    """
     # Full Standard
     current_user = User("standard", "FS", 0.00)
     existing_user = User("existinguser", "FS", 0.00)
@@ -90,3 +94,17 @@ def testDeleteUser_DeleteSelf():
     result = deleteUser(current_user, users, "accountmanager")
 
     assert result is False
+    assert findUser(users, "accountmanager") is not None
+
+def testDeleteUser_AMDeletesAA():
+    """
+    Test that an account manager cannot delete an admin
+    """
+    current_user = User("accountmanager", "AM", 0.00)
+    existing_user = User("admin", "AA", 0.00)
+    users = [current_user, existing_user]
+        
+    result = deleteUser(current_user, users, "admin")
+
+    assert result is False
+    assert findUser(users, "admin") is not None

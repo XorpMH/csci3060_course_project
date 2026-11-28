@@ -12,9 +12,9 @@ def testCreateUser_NotLoggedIn():
     assert result is False
     assert findUser(users, "newuser") is None
 
-def testCreateUser_AdminOrAccountManagerReq():
+def testCreateUser_AdminOrAccountManager():
     """
-    Test that only AA and AM account types can create a user
+    Test that AA and AM account types can create a user
     AA: Admin
     AM: Account Manager
     """
@@ -36,6 +36,10 @@ def testCreateUser_AdminOrAccountManagerReq():
     assert result is True
     assert findUser(users, "newuser") is not None
 
+def testCreateUser_NotAdminOrAccountManager():
+    """
+    Test that all types of non-admin non-account managers cannot create users
+    """
     # Full Standard
     current_user = User("standard", "FS", 0.00)
     users = [current_user]
