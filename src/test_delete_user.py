@@ -1,0 +1,70 @@
+from src.user import User
+from src.backend import deleteUser, findUser
+
+def testDeleteUser_NotLoggedIn():
+    """
+    Test that you cannot delete a user if the current user is not logged in
+    """
+    existing_user = User("existinguser", "FS", 0.00)
+    users = [existing_user]
+        
+    result = deleteUser(None, users, "existinguser")
+
+    assert result is False
+    assert findUser(users, "existinguser") is not None
+
+def testDeleteUser_AdminOrAccountManagerReq():
+    """
+    Test that only AA and AM account types can create a user
+    AA: Admin
+    AM: Account Manager
+    """
+    # Admin
+    current_user = User("admin", "AA", 0.00)
+    existing_user = User("existinguser", "FS", 0.00)
+    users = [current_user, existing_user]
+        
+    result = deleteUser(current_user, users, "existinguser")
+
+    assert result is True
+    assert findUser(users, "existinguser") is None
+
+    # Account Manager
+    current_user = User("accountmanager", "AM", 0.00)
+    existing_user = User("existinguser", "FS", 0.00)
+    users = [current_user, existing_user]
+        
+    result = deleteUser(current_user, users, "existinguser")
+
+    assert result is True
+    assert findUser(users, "existinguser") is None
+
+    # Full Standard
+    current_user = User("standard", "FS", 0.00)
+    existing_user = User("existinguser", "FS", 0.00)
+    users = [current_user, existing_user]
+        
+    result = deleteUser(current_user, users, "existinguser")
+
+    assert result is False
+    assert findUser(users, "existinguser") is not None
+
+    # Buy Standard
+    current_user = User("standard", "BS", 0.00)
+    existing_user = User("existinguser", "FS", 0.00)
+    users = [current_user, existing_user]
+        
+    result = deleteUser(current_user, users, "existinguser")
+
+    assert result is False
+    assert findUser(users, "existinguser") is not None
+
+    # Sell Standard
+    current_user = User("standard", "SS", 0.00)
+    existing_user = User("existinguser", "FS", 0.00)
+    users = [current_user, existing_user]
+        
+    result = deleteUser(current_user, users, "existinguser")
+
+    assert result is False
+    assert findUser(users, "existinguser") is not None
