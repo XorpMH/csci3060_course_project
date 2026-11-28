@@ -80,7 +80,13 @@ def testDeleteUser_DeleteNothing():
 
     assert result is False
 
-def testDeleteUser_():
+def testDeleteUser_DeleteSelf():
     """
-    
+    Test that a user cannot delete themselves
     """
+    current_user = User("accountmanager", "AM", 0.00)
+    users = [current_user]
+        
+    result = deleteUser(current_user, users, "accountmanager")
+
+    assert result is False
