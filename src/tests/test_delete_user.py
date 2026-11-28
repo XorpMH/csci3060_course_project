@@ -68,3 +68,19 @@ def testDeleteUser_AdminOrAccountManagerReq():
 
     assert result is False
     assert findUser(users, "existinguser") is not None
+
+def testDeleteUser_DeleteNothing():
+    """
+    Test that deleting a nonexistent user returns a failure 
+    """
+    current_user = User("accountmanager", "AM", 0.00)
+    users = [current_user]
+        
+    result = deleteUser(current_user, users, "existinguser")
+
+    assert result is False
+
+def testDeleteUser_():
+    """
+    
+    """
