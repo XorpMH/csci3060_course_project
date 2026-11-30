@@ -51,7 +51,7 @@ def testSellGameEmptyName():
 
 def testSellGameExceedNameLength():
     """
-    Test that selling a game with a name exceeding 25 characters is rejected
+    Test that selling a game with a name exceeding 26 characters is rejected
     """
     seller = User("selleruser", "FS", 100.00)
     games = []
@@ -73,3 +73,45 @@ def testSellGameNegativePrice():
 
     assert result is False
     assert len(games) == 0
+
+def testSellGameExceedPrice():
+    """
+    Test that selling a game with a price exceeding $999.99 is rejected
+    """
+    seller = User("selleruser", "FS", 100.00)
+    games = []
+
+    result = sellGame(seller, games, "New Game", 1000.00)
+
+    assert result is False
+    assert len(games) == 0
+
+
+def testSellGameDuplicateName():
+    """
+    Test that selling a game with a name that already exists is rejected
+    """
+    seller = User("selleruser", "FS", 100.00)
+    games = []
+
+    # Create the initial game listing
+    assert sellGame(seller, games, "Existing Game", 20.00) is True
+
+    # Attempt to sell a game with the same name
+    result = sellGame(seller, games, "Existing Game", 30.00)
+
+    assert result is False
+    assert len(games) == 1
+
+
+def testSellGameSuccess():
+    """
+    Test that a full standard user can successfully sell a game
+    """
+    seller = User("selleruser", "FS", 100.00)
+    games = []
+
+    result = sellGame(seller, games, "New Game", 20.00)
+
+    assert result is True
+    assert len(games) == 1
