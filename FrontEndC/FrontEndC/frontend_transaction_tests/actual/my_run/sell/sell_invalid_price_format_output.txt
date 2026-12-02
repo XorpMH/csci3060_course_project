@@ -1,1 +1,0 @@
-Username: Game name: Price: Error: invalid price.

@@ -1,3 +1,0 @@
-Enter username:
-Login successful, welcome admuser1 (admin).
-Buyer username: Seller username: Refund amount: Logout successful.

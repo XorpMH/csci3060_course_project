@@ -1,2 +1,0 @@
-Enter username:
-ERROR: Username not found.
