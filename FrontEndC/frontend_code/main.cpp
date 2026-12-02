@@ -32,6 +32,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <cstdlib>
 #include "Account_Management.h"
 #include "Funds.h"
 #include "Game_Transactions.h"
@@ -120,5 +121,6 @@ int main(int argc, char* argv[]) {
         std::string current_username = session.get_current_user().get_username();
         process_transactions(command, current_username, session, accounts, games, funds);
     }
-    return 0;
+    // Run the backend
+    return std::system("python -m backend.main");
 }
