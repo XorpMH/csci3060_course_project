@@ -121,6 +121,22 @@ int main(int argc, char* argv[]) {
         std::string current_username = session.get_current_user().get_username();
         process_transactions(command, current_username, session, accounts, games, funds);
     }
-    // Run the backend
-    return std::system("python -m backend.main");
+
+    std::string backend = "";
+    #ifdef _WIN32
+        // Windows
+        backend = "python ../backend/main.py";
+    
+    #else
+        // Not using windows
+        backend = "python3 ../backend/main.py";
+    
+    #endif
+        // Add the arguments to the call
+        for(int i = 1; i < argc; i++){
+            backend += " \"" + std::string(argv[i])  + "\"";
+        }
+
+        // Run the backend
+        return std::system(backend.c_str());
 }
