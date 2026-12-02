@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# test-run outputs: every run writes a new timestamped folder under actual/
+frontend_transaction_tests/actual/*
+!frontend_transaction_tests/actual/.gitkeep
