@@ -1,4 +1,4 @@
-from src import backend
+from backend import backend
 
 def main():
     backend.applyTransactions()

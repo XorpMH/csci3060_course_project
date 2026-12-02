@@ -8,8 +8,8 @@ It then applies transactions to the parsed data, and re-encodes it back into tho
 All transactions and their output (results) are recorded in the log file.
 """
 
-from src.user import User
-from src.game import Game
+from backend.user import User
+from backend.game import Game
 from src import file_handler
 from pathlib import Path
 
