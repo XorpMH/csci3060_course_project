@@ -10,11 +10,11 @@ All transactions and their output (results) are recorded in the log file.
 
 from backend.user import User
 from backend.game import Game
-from src import file_handler
+from backend import file_handler
 from pathlib import Path
 
 # Default path (data folder outside src)
-DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data"
+DEFAULT_PATH = Path(__file__).resolve().parent.parent.parent / "data"
 
 # Helper functions
 
