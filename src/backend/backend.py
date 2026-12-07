@@ -630,19 +630,44 @@ def applyTransactions(
         if game_name is not None and user_name is not None: 
             games_collection.append((game_name, user_name))
 
-    # Get the current user from the logout transaction
-    current_user = None
-    logout = parseTransaction(transaction_lines[-1])
-    if logout is not None:
-        current_user = findUser(users, logout.get("username"))
     
-    # Apply each transaction to the parsed data and log it
+    # Process each session using its own logout transaction
+    session_transactions = []
+
     for transaction in transaction_lines:
-        # Apply transaction
-        result = applyTransaction(transaction, current_user, users, games, games_collection)
-        
-        # Log result
-        file_handler.appendFile(log_filepath, str(transaction) + "\n" + str(result) + "\n")
+        session_transactions.append(transaction)
+
+        data = parseTransaction(transaction)
+
+        if data is not None and data["code"] == "00":
+            current_user = findUser(users, data["username"])
+
+            for session_transaction in session_transactions:
+                result = False
+
+                if current_user is not None:
+                    result = applyTransaction(
+                        session_transaction,
+                        current_user,
+                        users,
+                        games,
+                        games_collection
+                    )
+
+                file_handler.appendFile(
+                    log_filepath,
+                    str(session_transaction) + "\n" + str(result) + "\n"
+                )
+
+            session_transactions.clear()
+
+    # Reject incomplete sessions without a logout transaction
+    for transaction in session_transactions:
+        file_handler.appendFile(
+            log_filepath,
+            str(transaction) + "\nFalse\n"
+        )
+
 
     # Encode updated users list back into a list of strings and write it to the file
     encoded_users = []

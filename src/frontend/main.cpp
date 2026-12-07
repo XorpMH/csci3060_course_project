@@ -83,7 +83,10 @@ void process_transactions(const std::string& command, const std::string& usernam
 
 // Loads the input files, then processes commands from standard input until it runs out.
 int main(int argc, char* argv[]) {
-    if (argc != 5) {
+    bool frontend_only = argc == 6 &&
+                     std::string(argv[5]) == "--frontend-only";
+
+    if (argc != 5 && !frontend_only) {
         std::cerr << "Usage: " << argv[0]
                   << " <user_accounts_file> <available_games_file> <game_collection_file> <daily_transaction_file>\n";
         return 1;
@@ -126,6 +129,10 @@ int main(int argc, char* argv[]) {
         process_transactions(command, current_username, session, accounts, games, funds);
     }
 
+    if (frontend_only) {
+    return 0;
+    }
+    
     std::string backend = "";
     #ifdef _WIN32
         // Windows
