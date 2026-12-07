@@ -4,3 +4,48 @@ True
 00 admuser1        AA 000000.00
 True
 
+01 dailyuser1      FS 000000.00
+True
+
+00 admuser1        AA 000000.00
+True
+
+04 Stardew Valley             sellstduser1    richbuyer1      015.00
+True
+
+00 richbuyer1      FS 999485.00
+True
+
+02 dailyuser1      FS 000000.00
+True
+
+00 admuser1        AA 000000.00
+True
+
+01 dailyuser1      FS 000000.00
+True
+
+00 admuser1        AA 000000.00
+True
+
+03 game04                     fullstduser1    005.00
+True
+
+00 fullstduser1    FS 000000.00
+True
+
+06 admuser1        AA 000100.00
+True
+
+04 Stardew Valley             sellstduser1    admuser1        015.00
+True
+
+00 admuser1        AA 000085.00
+True
+
+05 admuser1        sellstduser1    000015.00
+True
+
+00 admuser1        AA 000100.00
+True
+

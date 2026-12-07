@@ -1,0 +1,4 @@
+01 dailyuser1      FS 000000.00
+00 admuser1        AA 000000.00
+04 Stardew Valley             sellstduser1    richbuyer1      015.00
+00 richbuyer1      FS 999485.00

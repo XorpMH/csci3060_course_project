@@ -1,0 +1,6 @@
+Enter username:
+Login successful, welcome fullstduser1 (full-standard).
+Enter game name:
+Enter price:
+Listed game04 for sale at $5.00.
+Logout successful.

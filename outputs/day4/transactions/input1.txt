@@ -1,0 +1,13 @@
+login
+admuser1
+list
+search
+game
+addcredit
+100
+admuser1
+buy
+Stardew Valley
+sellstduser1
+logout
+exit

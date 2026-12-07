@@ -1,0 +1,2 @@
+05 admuser1        sellstduser1    000015.00
+00 admuser1        AA 000100.00
