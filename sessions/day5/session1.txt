@@ -1,0 +1,9 @@
+login
+admuser1
+refund
+admuser1
+sellstduser1
+Stardew Valley
+15
+logout
+exit

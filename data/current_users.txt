@@ -6,3 +6,4 @@ sellstduser1   _SS_000000.00
 admidle1       _AA_000000.00
 richbuyer1     _FS_999500.00
 richvendor1    _SS_999990.00
+newusertest    _FS_000000.00

@@ -1,0 +1,20 @@
+Enter username:
+Login successful, welcome admuser1 (admin).
+game01 30.00
+game02 20.00
+game03 10.00
+game04 5.00
+Gold Rush 20.00
+Stardew Valley 15.00
+Enter search query:
+Game: game01 admuser1 30.00
+Game: game02 admuser1 20.00
+Game: game03 admuser1 10.00
+Game: game04 fullstduser1 5.00
+Enter amount to add:
+Enter username to credit:
+Added $100.00 credit to admuser1.
+Enter game name:
+Enter seller username:
+Purchased Stardew Valley from sellstduser1 for $15.00.
+Logout successful.

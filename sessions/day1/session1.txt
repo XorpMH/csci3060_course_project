@@ -1,0 +1,7 @@
+login
+admuser1
+create
+dailyuser1
+full-standard
+logout
+exit

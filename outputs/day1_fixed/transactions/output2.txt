@@ -1,0 +1,6 @@
+Enter username:
+Login successful, welcome richbuyer1 (full-standard).
+Enter game name:
+Enter seller username:
+Purchased Stardew Valley from sellstduser1 for $15.00.
+Logout successful.
