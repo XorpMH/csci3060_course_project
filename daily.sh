@@ -49,7 +49,7 @@ cp "$COLLECTION_FILE" "$BEFORE_DIR/"
 
 echo "Building frontend..."
 
-g++ -std=c++17 "$FRONTEND_DIR"/*.cpp \
+g++ -std=c++17 -static "$FRONTEND_DIR"/*.cpp \
     -o "$OUTPUT_DIR/distribution-system"
 
 # Create an empty merged transaction file
