@@ -104,7 +104,7 @@ int main(int argc, char* argv[]) {
 
     std::string command;
     while (std::getline(std::cin, command)) {
-        if (command == "exit") {
+        if (command == "exit" && !session.is_logged_in()) {
             break;
         }
         
